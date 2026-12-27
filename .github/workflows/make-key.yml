@@ -2,6 +2,10 @@ name: Make signing key (run once, then delete)
 
 on:
   workflow_dispatch:
+    inputs:
+      password:
+        description: 'Keystore password (at least 6 characters). Write it down.'
+        required: true
 
 permissions: {}
 
@@ -9,15 +13,14 @@ jobs:
   key:
     runs-on: ubuntu-latest
     steps:
-      - name: Create keystore and print the secret values
+      - name: Create keystore
+        env:
+          PASS: ${{ inputs.password }}
         run: |
-          PASS=$(openssl rand -hex 16)
-          echo "::add-mask::$PASS"
           keytool -genkeypair -keystore release.jks -storepass "$PASS" -keypass "$PASS" \
             -alias dtimer -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=dTimer"
-          echo "=== KEYSTORE_PASSWORD and KEY_PASSWORD (same value): $PASS"
           echo "=== KEY_ALIAS: dtimer"
-          echo "=== KEYSTORE_BASE64 (copy everything between the lines):"
+          echo "=== KEYSTORE_BASE64 (copy between the lines):"
           echo "-----BEGIN-----"
           base64 -w0 release.jks
           echo
