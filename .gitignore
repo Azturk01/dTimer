@@ -1,0 +1,9 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+*.jks
+!keystore/dtimer-debug.jks
+*.keystore
+build.log

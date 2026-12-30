@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">dTimer</string>
+    <string name="media_access">dTimer media girişi</string>
+    <string name="tile1">dTimer şablon 1</string>
+    <string name="tile2">dTimer şablon 2</string>
+    <string name="tile3">dTimer şablon 3</string>
+    <string name="tile4">dTimer şablon 4</string>
+    <string name="widget_desc">dTimer: taymer idarəsi</string>
+</resources>
